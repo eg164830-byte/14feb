@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>San Valentín 💕</title>
+  <style>
+    body {
+      background-color: #fff0f5;
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .container {
+      text-align: center;
+      padding: 20px;
+      max-width: 90%;
+      width: 600px;
+    }
+
+    img {
+      max-width: 280px;
+      height: auto;
+      margin: 1.5rem auto;
+      display: block;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+
+    h1 {
+      font-size: clamp(1.4rem, 5vw, 2rem);
+      margin: 0 0 2rem;
+      color: #333;
+      line-height: 1.3;
+    }
+
+    .options {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+
+    button {
+      padding: 1rem 2.2rem;
+      font-size: 1.25rem;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.28s ease;
+      font-weight: 600;
+      min-width: 140px;
+    }
+
+    .yes-btn {
+      background: #ff6b6b;
+      color: white;
+    }
+
+    .no-btn {
+      background: #4ecdc4;
+      color: white;
+    }
+
+    .no-btn:hover {
+      transform: scale(0.94);
+    }
+
+    /* Pantalla NO */
+    #alt-screen-no {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #0d0015;
+      color: #ffdddd;
+      overflow-y: auto;
+    }
+
+    .content-no {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 30px 20px;
+    }
+
+    .alt-text-no {
+      max-width: 720px;
+      font-size: clamp(1.3rem, 4.5vw, 1.8rem);
+      line-height: 1.5;
+      text-align: center;
+      margin: 40px 0 60px;
+    }
+
+    #alt-screen-no img {
+      max-width: 320px;
+      width: 80%;
+      margin: 0 auto 40px;
+    }
+
+    /* Pantalla SÍ */
+    #alt-screen-yes {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #fff0f5, #ffe4e9);
+      padding: 20px;
+      overflow-y: auto;
+      text-align: center;
+    }
+
+    .alt-text-yes {
+      font-size: clamp(1.8rem, 5.5vw, 2.8rem);
+      color: #c71585;
+      margin: 40px 0 20px;
+      font-weight: 700;
+    }
+
+    #contador {
+      font-size: clamp(1.3rem, 4.5vw, 1.9rem);
+      color: #444;
+      font-family: monospace;
+      background: rgba(255,255,255,0.75);
+      padding: 15px 25px;
+      border-radius: 16px;
+      margin-bottom: 30px;
+      display: inline-block;
+    }
+
+    #musicControl {
+      margin: 10px auto 30px;
+      padding: 10px 24px;
+      background: #ffb6c1;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 500;
+    }
+
+    .carta {
+      max-width: 700px;
+      width: 90%;
+      margin: 0 auto 60px;
+      background: #fffef7;
+      border: 2px solid #e8c1c5;
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+      padding: 40px 35px;
+      position: relative;
+      text-align: left;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(1.1rem, 3.8vw, 1.35rem);
+      line-height: 1.7;
+      color: #2d1a1a;
+    }
+
+    .carta::before,
+    .carta::after {
+      content: '❀';
+      position: absolute;
+      font-size: 2.2rem;
+      color: #ffb6c1;
+      opacity: 0.4;
+    }
+
+    .carta::before { top: 15px; left: 25px; }
+    .carta::after  { bottom: 15px; right: 25px; }
+
+    .carta-texto p {
+      margin: 0 0 1.4em;
+    }
+
+    .carta-texto p:last-child {
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 500px) {
+      .options { flex-direction: column; gap: 1.5rem; }
+      button { width: 80%; margin: 0 auto; }
+      .carta { padding: 30px 25px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Pantalla principal -->
+  <div class="container" id="main-screen">
+    <img src="image.png" alt="Oso tierno">
+    <h1>¿Quieres ser mi San Valentín<br>o prefieres un gringo? 😏</h1>
+    
+    <div class="options">
+      <button class="yes-btn" id="yesBtn">Sí</button>
+      <button class="no-btn" id="noBtn">No</button>
+    </div>
+  </div>
+
+  <!-- Pantalla del NO -->
+  <div id="alt-screen-no">
+    <div class="content-no">
+      <div class="alt-text-no">
+        Ta bueno... entonces prefieres un gringo, ¿no?<br><br>
+        Pues sí, ve por él pues...<br>
+        Al cabo que ellos son mas perfectos, mas cercanos a ti, mas de tu edad, mas todo todo... 😭<br><br>
+        Yo nomás era el plan B, ¿verdad? 💔<br>
+        Suerte con tu gringuito...
+      </div>
+      <img src="oso2.png" alt="Oso triste llorando">
+    </div>
+  </div>
+
+  <!-- Pantalla del SÍ -->
+  <div id="alt-screen-yes">
+    <audio id="romanticMusic" loop>
+      <source src="Cuco - Piel Canela (Audio).mp3" type="audio/mpeg">
+      Tu navegador no soporta el elemento de audio.
+    </audio>
+
+    <h1 class="alt-text-yes">💕 Desde que aceptaste estar conmigo han pasado:</h1>
+    <div id="contador">— calculando —</div>
+
+    <button id="musicControl">Pausar música 🎵</button>
+
+    <div class="carta">
+      <div class="carta-texto">
+        <p>Mi amor,</p>
+        
+        <p>Desde aquel 28 de enero no ha pasado un solo día sin que piense en ti al despertar y al dormir. Cada mensaje tuyo, cada risa compartida, cada "te extraño" me recuerda lo afortunado que soy de tenerte.</p>
+        
+        <p>Gracias por elegir quedarte conmigo, por aguantar mis tonterías, por ser mi refugio y mi locura al mismo tiempo. Prometo seguir intentando hacerte sonreír todos los días, aunque a veces salga mal y termine en dramas, pero siempre con todo mi corazón.</p>
+        
+        <p>Eres mi persona favorita en el mundo entero. Y hoy, más que nunca, quiero que sepas que no cambiaría ni un segundo de esto por nada.</p>
+        
+        <p>Te amo con todo lo que soy,<br>
+        <strong>Tu tonto favorito 💗</strong></p>
+
+        <p style="text-align: center; margin-top: 2.5rem; font-style: italic; color: #c71585;">
+          Y para que sigamos haciendo más recuerdos con música...  
+          <br><br>
+          <a href="https://open.spotify.com/playlist/7tVXDsC8GY5kwNM87HTDiz?si=fK_24G2hRn68kuOnDmplhw" 
+             target="_blank" 
+             style="display: inline-block; padding: 12px 28px; background: #1DB954; color: white; text-decoration: none; border-radius: 50px; font-weight: bold; font-size: 1.1rem; box-shadow: 0 4px 12px rgba(29,185,84,0.3); transition: all 0.3s;">
+            Abre nuestra playlist en Spotify 💚▶
+          </a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const main = document.getElementById('main-screen');
+    const noScr = document.getElementById('alt-screen-no');
+    const yesScr = document.getElementById('alt-screen-yes');
+    const contadorEl = document.getElementById('contador');
+    const music = document.getElementById('romanticMusic');
+    const musicControl = document.getElementById('musicControl');
+
+    const texts = [
+      "Sí",
+      "¿Segura?",
+      "¿Segurita?",
+      "¿Segura que estás segura?",
+      "¿No me mientes?",
+      "¿Segurita que no mientes?",
+      "¿Seguritita?",
+      "Puedes darle al No eh",
+      "weno... 😳"
+    ];
+    let index = 0;
+
+    yesBtn.addEventListener('click', () => {
+      index++;
+      if (index < texts.length) {
+        yesBtn.textContent = texts[index];
+        yesBtn.style.transform = `scale(${1 + index * 0.05})`;
+      } else {
+        main.style.display = 'none';
+        yesScr.style.display = 'block';
+
+        // Intentar reproducir música automáticamente
+        music.volume = 0.3;
+        music.play().catch(() => {
+          console.log("Autoplay bloqueado por el navegador");
+        });
+
+        iniciarContador();
+      }
+    });
+
+    noBtn.addEventListener('click', () => {
+      main.style.display = 'none';
+      noScr.style.display = 'block';
+    });
+
+    // Control manual de la música
+    musicControl.addEventListener('click', () => {
+      if (music.paused) {
+        music.play();
+        musicControl.textContent = 'Pausar música 🎵';
+      } else {
+        music.pause();
+        musicControl.textContent = 'Reproducir música 🎵';
+      }
+    });
+
+    function iniciarContador() {
+      const inicio = new Date("2024-01-28T15:00:00-06:00");
+
+      function actualizar() {
+        const diffMs = Date.now() - inicio.getTime();
+        if (diffMs < 0) {
+          contadorEl.textContent = "Aún no empieza la cuenta... ⏳";
+          return;
+        }
+
+        const d = Math.floor(diffMs / 86400000);
+        const h = Math.floor((diffMs % 86400000) / 3600000);
+        const m = Math.floor((diffMs % 3600000) / 60000);
+        const s = Math.floor((diffMs % 60000) / 1000);
+
+        contadorEl.textContent = `${d} días, ${h} h, ${m} min y ${s} s`;
+      }
+
+      actualizar();
+      setInterval(actualizar, 1000);
+    }
+  </script>
+</body>
+</html>
